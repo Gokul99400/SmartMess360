@@ -23,6 +23,18 @@ class Settings(BaseSettings):
     barcode_pepper: str = Field(..., alias="BARCODE_PEPPER")
     frontend_url: str = Field(default="http://localhost:5500", alias="FRONTEND_URL")
 
+    # Day-scholar payment provider configuration (mock sandbox by default)
+    payment_provider: str = Field(default="mock", alias="PAYMENT_PROVIDER")
+    payment_key_id: str = Field(default="rzp_test_smartmess_key", alias="PAYMENT_KEY_ID")
+    payment_key_secret: str = Field(
+        default="rzp_test_smartmess_secret",
+        alias="PAYMENT_KEY_SECRET",
+    )
+    webhook_secret: str = Field(
+        default="smartmess_local_webhook_secret",
+        alias="WEBHOOK_SECRET",
+    )
+
     model_config = SettingsConfigDict(
         env_file=(PROJECT_ROOT / ".env", ".env"),
         env_file_encoding="utf-8",

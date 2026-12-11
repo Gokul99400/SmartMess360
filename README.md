@@ -99,7 +99,21 @@ Pages:
 - Login: `http://localhost:5500/login.html`
 - Dashboard: `http://localhost:5500/dashboard.html`
 
-### 7. Run Tests
+### 7. Phone Camera Scanning via Android USB Port Forwarding
+
+Browsers require a secure context (`https://` or `http://localhost`) to grant camera permissions (`getUserMedia`). Use Android USB port forwarding so your phone opens `http://localhost:5500` directly over USB:
+
+1. Connect your Android phone via USB with **USB Debugging** enabled, then run from PowerShell:
+   ```powershell
+   adb reverse tcp:5500 tcp:5500
+   adb reverse tcp:8000 tcp:8000
+   ```
+   *(Alternatively, in desktop Chrome open `chrome://inspect/#devices` and configure Port Forwarding for `5500 -> localhost:5500` and `8000 -> localhost:8000`.)*
+2. Open Chrome on the connected phone and navigate to:
+   - `http://localhost:5500/login.html`
+3. Open the **Scanner** tab, tap **Start Camera**, grant camera permission, switch lenses with **Camera Lens** if needed, or toggle **Flashlight** on rear cameras.
+
+### 8. Run Tests
 
 From `SmartMess360\backend` (with `.venv` activated):
 

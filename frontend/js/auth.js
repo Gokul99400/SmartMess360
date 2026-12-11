@@ -6,39 +6,28 @@
     ADMIN: [
       { id: "staff-mgmt", label: "Staff Management", type: "staff" },
       { id: "students", label: "Students", type: "students" },
-      {
-        id: "meals",
-        label: "Meals & Sessions",
-        type: "placeholder",
-        stage: "Stage 4 · Planned",
-        title: "Meal Sessions & Day-Scholar Billing",
-        desc: "Breakfast, lunch, and dinner capacity controls and billing workflows are planned for later stages.",
-      },
+      { id: "meals", label: "Meals & Sessions", type: "meals" },
+      { id: "scanner", label: "Scanner", type: "scanner" },
+      { id: "billing", label: "Billing & Payments", type: "billing" },
       {
         id: "reports",
         label: "Reports & Audit",
         type: "placeholder",
-        stage: "Stage 5 · Planned",
+        stage: "Stage 7+ · Planned",
         title: "Analytics, Food Waste & Audit Reports",
-        desc: "Food waste tracking, attendance analytics, and audit exports will be available in Stage 5.",
+        desc: "Food waste tracking, attendance analytics, and audit exports will be available in upcoming stages.",
       },
     ],
     STAFF: [
-      {
-        id: "scanner",
-        label: "Scanner",
-        type: "placeholder",
-        stage: "Stage 4 · Planned",
-        title: "Gate Entry & Exit Scanner",
-        desc: "Barcode scan verification for mess entry and exit is scheduled for Stage 4.",
-      },
+      { id: "scanner", label: "Scanner", type: "scanner" },
+      { id: "billing", label: "Billing & Payments", type: "billing" },
       {
         id: "queue",
         label: "Queue",
         type: "placeholder",
-        stage: "Stage 4 · Planned",
+        stage: "Stage 7+ · Planned",
         title: "Dining Queue Management",
-        desc: "Live token calling and capacity queue management will be enabled in Stage 4.",
+        desc: "Live token calling and capacity queue management will be enabled in upcoming stages.",
       },
     ],
     STUDENT: [
@@ -188,14 +177,33 @@
 
     const staffPanel = document.getElementById("panel-staff-mgmt");
     const studentsPanel = document.getElementById("panel-students");
+    const mealsPanel = document.getElementById("panel-meals");
+    const scannerPanel = document.getElementById("panel-scanner");
+    const billingPanel = document.getElementById("panel-billing");
     const placeholderPanel = document.getElementById("panel-placeholder");
+    const staffPreviewEl = document.getElementById("staff-active-sessions-preview");
 
     function handleTabChange(tab) {
       staffPanel.classList.add("hidden");
       if (studentsPanel) {
         studentsPanel.classList.add("hidden");
       }
+      if (mealsPanel) {
+        mealsPanel.classList.add("hidden");
+      }
+      if (scannerPanel) {
+        scannerPanel.classList.add("hidden");
+      }
+      if (billingPanel) {
+        billingPanel.classList.add("hidden");
+      }
+      if (tab.type !== "scanner" && window.SmartMessScanner) {
+        window.SmartMessScanner.deactivate();
+      }
       placeholderPanel.classList.add("hidden");
+      if (staffPreviewEl) {
+        staffPreviewEl.classList.add("hidden");
+      }
 
       if (tab.type === "staff") {
         staffPanel.classList.remove("hidden");
@@ -203,6 +211,21 @@
         studentsPanel.classList.remove("hidden");
         if (window.SmartMessStudents) {
           window.SmartMessStudents.activate();
+        }
+      } else if (tab.type === "meals" && mealsPanel) {
+        mealsPanel.classList.remove("hidden");
+        if (window.SmartMessMeals) {
+          window.SmartMessMeals.activate();
+        }
+      } else if (tab.type === "scanner" && scannerPanel) {
+        scannerPanel.classList.remove("hidden");
+        if (window.SmartMessScanner) {
+          window.SmartMessScanner.activate();
+        }
+      } else if (tab.type === "billing" && billingPanel) {
+        billingPanel.classList.remove("hidden");
+        if (window.SmartMessBilling) {
+          window.SmartMessBilling.activate();
         }
       } else {
         placeholderPanel.classList.remove("hidden");

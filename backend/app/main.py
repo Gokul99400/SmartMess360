@@ -7,7 +7,7 @@ from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.v1 import auth, students, users
+from app.api.v1 import auth, entitlements, meals, payments, scans, students, users
 from app.config import settings
 from app.database import engine, ping_database
 
@@ -45,6 +45,10 @@ app.add_middleware(
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(users.router, prefix="/api/v1")
 app.include_router(students.router, prefix="/api/v1")
+app.include_router(meals.router, prefix="/api/v1")
+app.include_router(entitlements.router, prefix="/api/v1")
+app.include_router(scans.router, prefix="/api/v1")
+app.include_router(payments.router, prefix="/api/v1")
 
 
 @app.get("/api/v1/health", tags=["Health"])

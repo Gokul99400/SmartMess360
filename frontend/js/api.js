@@ -1,5 +1,15 @@
 (() => {
-  const API_BASE_URL = "http://localhost:8000/api/v1";
+  function resolveApiBaseUrl() {
+    if (window.SMARTMESS_API_URL) {
+      const cleaned = String(window.SMARTMESS_API_URL).replace(/\/+$/, "");
+      return cleaned.endsWith("/api/v1") ? cleaned : `${cleaned}/api/v1`;
+    }
+    const host = window.location.hostname || "localhost";
+    const proto = window.location.protocol === "https:" ? "https:" : "http:";
+    return `${proto}//${host}:8000/api/v1`;
+  }
+
+  const API_BASE_URL = resolveApiBaseUrl();
   const TOKEN_KEY = "smartmess_access_token";
   const USER_KEY = "smartmess_user";
 
