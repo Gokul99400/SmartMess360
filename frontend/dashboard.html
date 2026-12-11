@@ -146,6 +146,232 @@
           </div>
         </section>
 
+        <!-- ADMIN: Students Management -->
+        <section
+          id="panel-students"
+          class="panel hidden"
+          aria-labelledby="students-heading"
+        >
+          <div class="panel-header">
+            <div>
+              <h2 id="students-heading">Student Management</h2>
+              <p class="meta-text">
+                Register students, bind HMAC-hashed college ID barcodes, and bulk-import CSV rosters.
+              </p>
+            </div>
+            <div class="header-actions">
+              <button type="button" id="refresh-students-btn" class="btn-secondary">
+                Refresh
+              </button>
+              <button type="button" id="open-add-student-btn" class="btn-primary">
+                <span class="btn-label">+ Add Student</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="student-alert"
+            class="alert hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <!-- Add / Edit Student Form Card -->
+          <div id="student-form-card" class="subcard hidden">
+            <div class="panel-header">
+              <h3 id="student-form-title">Add Student</h3>
+              <button type="button" id="cancel-student-btn" class="btn-ghost">
+                Cancel
+              </button>
+            </div>
+            <form id="student-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="student-roll">Roll Number</label>
+                <input
+                  id="student-roll"
+                  name="roll_number"
+                  type="text"
+                  maxlength="64"
+                  placeholder="e.g. 22CS101"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="student-name">Full Name</label>
+                <input
+                  id="student-name"
+                  name="name"
+                  type="text"
+                  maxlength="150"
+                  placeholder="e.g. Ananya Rao"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="student-dept">Department</label>
+                <input
+                  id="student-dept"
+                  name="department"
+                  type="text"
+                  maxlength="100"
+                  placeholder="e.g. Computer Science"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="student-year">Year (1–6)</label>
+                <input
+                  id="student-year"
+                  name="year"
+                  type="number"
+                  min="1"
+                  max="6"
+                  value="1"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="student-category">Category</label>
+                <select id="student-category" name="category">
+                  <option value="HOSTEL">HOSTEL</option>
+                  <option value="DAY_SCHOLAR">DAY_SCHOLAR</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="student-barcode">College ID Barcode</label>
+                <input
+                  id="student-barcode"
+                  name="barcode"
+                  type="text"
+                  maxlength="128"
+                  placeholder="e.g. 001245 (optional)"
+                />
+                <span class="meta-text" id="student-barcode-hint">
+                  Optional. Trims spaces only and preserves leading zeros.
+                </span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="save-student-btn" class="btn-primary">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span class="btn-label">Save Student</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-bar">
+            <div class="field filter-search">
+              <label for="student-search">Search Roll No. or Name</label>
+              <input
+                id="student-search"
+                type="search"
+                placeholder="Search by roll number or name…"
+              />
+            </div>
+            <div class="field">
+              <label for="student-category-filter">Category</label>
+              <select id="student-category-filter">
+                <option value="ALL">All Categories</option>
+                <option value="HOSTEL">HOSTEL</option>
+                <option value="DAY_SCHOLAR">DAY_SCHOLAR</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="student-active-filter">Status</label>
+              <select id="student-active-filter">
+                <option value="ALL">All Statuses</option>
+                <option value="true">Active Only</option>
+                <option value="false">Inactive Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <span class="meta-text" id="student-total-count">0 students</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Roll Number</th>
+                  <th>Name</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                  <th>Category</th>
+                  <th>Barcode</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body">
+                <tr>
+                  <td colspan="8" class="meta-text">Loading students…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bulk CSV Import Card -->
+          <div class="subcard">
+            <div class="panel-header">
+              <div>
+                <h3>Bulk CSV Import</h3>
+                <p class="meta-text">
+                  Columns: <code>roll_number,name,department,year,category,barcode</code>
+                </p>
+              </div>
+              <button
+                type="button"
+                id="download-sample-csv-btn"
+                class="btn-secondary"
+              >
+                Download Sample CSV
+              </button>
+            </div>
+
+            <form id="csv-import-form" class="csv-upload-row" novalidate>
+              <input
+                id="csv-file-input"
+                type="file"
+                accept=".csv,text/csv"
+                aria-label="Select student CSV file"
+              />
+              <button type="submit" id="csv-import-btn" class="btn-primary">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Import CSV</span>
+              </button>
+            </form>
+
+            <div
+              id="csv-import-summary"
+              class="alert hidden"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <div id="csv-errors-wrap" class="table-wrap hidden">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>CSV Row</th>
+                    <th>Roll Number</th>
+                    <th>Error Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="csv-errors-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <!-- Dynamic placeholder panel for future stages -->
         <section id="panel-placeholder" class="panel hidden">
           <span class="eyebrow" id="placeholder-stage">Upcoming Stage</span>
@@ -158,6 +384,7 @@
     </main>
 
     <script src="./js/api.js" defer></script>
+    <script src="./js/students.js" defer></script>
     <script src="./js/auth.js" defer></script>
   </body>
 </html>

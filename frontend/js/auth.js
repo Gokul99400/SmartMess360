@@ -1,22 +1,16 @@
 (() => {
   const api = window.SmartMessAPI;
+  const ui = window.SmartMessUI;
 
   const ROLE_TABS = {
     ADMIN: [
       { id: "staff-mgmt", label: "Staff Management", type: "staff" },
-      {
-        id: "students",
-        label: "Students",
-        type: "placeholder",
-        stage: "Stage 3 · Planned",
-        title: "Student Directory & Meal Plans",
-        desc: "Student CSV import, barcode assignment, and meal plan management will be added in Stage 3.",
-      },
+      { id: "students", label: "Students", type: "students" },
       {
         id: "meals",
         label: "Meals & Sessions",
         type: "placeholder",
-        stage: "Stage 3 & 4 · Planned",
+        stage: "Stage 4 · Planned",
         title: "Meal Sessions & Day-Scholar Billing",
         desc: "Breakfast, lunch, and dinner capacity controls and billing workflows are planned for later stages.",
       },
@@ -59,27 +53,7 @@
     ],
   };
 
-  function showAlert(el, message, kind = "error") {
-    el.textContent = message;
-    el.className = `alert alert-${kind}`;
-    el.classList.remove("hidden");
-  }
-
-  function hideAlert(el) {
-    el.textContent = "";
-    el.classList.add("hidden");
-  }
-
-  function setButtonLoading(btn, isLoading) {
-    btn.disabled = isLoading;
-    btn.classList.toggle("is-loading", isLoading);
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-  }
+  const { showAlert, hideAlert, setButtonLoading, escapeHtml } = ui;
 
   async function initLoginPage() {
     if (api.getToken()) {
@@ -213,14 +187,24 @@
     });
 
     const staffPanel = document.getElementById("panel-staff-mgmt");
+    const studentsPanel = document.getElementById("panel-students");
     const placeholderPanel = document.getElementById("panel-placeholder");
 
     function handleTabChange(tab) {
+      staffPanel.classList.add("hidden");
+      if (studentsPanel) {
+        studentsPanel.classList.add("hidden");
+      }
+      placeholderPanel.classList.add("hidden");
+
       if (tab.type === "staff") {
         staffPanel.classList.remove("hidden");
-        placeholderPanel.classList.add("hidden");
+      } else if (tab.type === "students" && studentsPanel) {
+        studentsPanel.classList.remove("hidden");
+        if (window.SmartMessStudents) {
+          window.SmartMessStudents.activate();
+        }
       } else {
-        staffPanel.classList.add("hidden");
         placeholderPanel.classList.remove("hidden");
         document.getElementById("placeholder-stage").textContent = tab.stage;
         document.getElementById("placeholder-title").textContent = tab.title;

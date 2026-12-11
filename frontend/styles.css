@@ -523,6 +523,61 @@ code.diag-value {
   border-bottom: 0;
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.subcard {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.subcard h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.btn-xs {
+  padding: 0.32rem 0.65rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+.csv-upload-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.csv-upload-row input[type="file"] {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -553,6 +608,16 @@ code.diag-value {
 
   .form-actions {
     grid-column: 1 / -1;
+  }
+
+  .filter-bar {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .csv-upload-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .diagnostics-row {

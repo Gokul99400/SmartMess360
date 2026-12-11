@@ -83,4 +83,25 @@
     clearAuthSession,
     apiFetch,
   };
+
+  window.SmartMessUI = {
+    showAlert(el, message, kind = "error") {
+      el.textContent = message;
+      el.className = `alert alert-${kind}`;
+      el.classList.remove("hidden");
+    },
+    hideAlert(el) {
+      el.textContent = "";
+      el.classList.add("hidden");
+    },
+    setButtonLoading(btn, isLoading) {
+      btn.disabled = isLoading;
+      btn.classList.toggle("is-loading", isLoading);
+    },
+    escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = String(text ?? "");
+      return div.innerHTML;
+    },
+  };
 })();

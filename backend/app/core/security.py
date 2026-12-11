@@ -2,6 +2,8 @@
 
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
+import hashlib
+import hmac
 from typing import Annotated, Any
 import uuid
 
@@ -29,6 +31,18 @@ def hash_password(plain_password: str) -> str:
 def verify_password(plain_password: str, password_hash: str) -> bool:
     """Verify a plaintext password against a stored Argon2 hash."""
     return password_hasher.verify(plain_password, password_hash)
+
+
+def hash_barcode(raw_barcode: str) -> str:
+    """Normalize barcode by trimming whitespace only and compute HMAC-SHA256."""
+    normalized = raw_barcode.strip()
+    if not normalized:
+        raise ValueError("Barcode must not be empty")
+    return hmac.new(
+        settings.barcode_pepper.encode("utf-8"),
+        normalized.encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
 
 
 def create_access_token(
