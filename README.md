@@ -61,7 +61,20 @@ py -3.11 -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 4. Run Backend API (Port 8000)
+### 4. Run Database Migrations & Seed Default Users
+
+From `SmartMess360\backend` (with `.venv` activated):
+
+```powershell
+alembic upgrade head
+python -m app.seed
+```
+
+Default seeded accounts (development only):
+- Admin: `admin` / `Admin@12345`
+- Staff: `staff1` / `Staff@12345`
+
+### 5. Run Backend API (Port 8000)
 
 From `SmartMess360\backend` (with `.venv` activated):
 
@@ -73,7 +86,7 @@ Endpoints:
 - Health Check: `http://localhost:8000/api/v1/health`
 - Swagger UI: `http://localhost:8000/docs`
 
-### 5. Run Frontend Static Server (Port 5500)
+### 6. Run Frontend Static Server (Port 5500)
 
 From `SmartMess360\` in a separate PowerShell terminal:
 
@@ -81,9 +94,12 @@ From `SmartMess360\` in a separate PowerShell terminal:
 py -m http.server 5500 --directory frontend
 ```
 
-Open `http://localhost:5500` in your browser.
+Pages:
+- System Health: `http://localhost:5500/index.html`
+- Login: `http://localhost:5500/login.html`
+- Dashboard: `http://localhost:5500/dashboard.html`
 
-### 6. Run Tests
+### 7. Run Tests
 
 From `SmartMess360\backend` (with `.venv` activated):
 

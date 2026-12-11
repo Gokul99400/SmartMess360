@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Mess 360 — Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <main class="shell">
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="./dashboard.html">Smart Mess 360</a>
+        <div class="nav-links">
+          <a class="nav-link" href="./index.html">System Health</a>
+          <button type="button" id="logout-btn" class="btn-ghost">
+            Logout
+          </button>
+        </div>
+      </nav>
+
+      <section id="dashboard-loading" class="panel">
+        <p class="meta-text">Verifying your session…</p>
+      </section>
+
+      <div id="dashboard-content" class="stack hidden">
+        <header class="hero dashboard-hero">
+          <div>
+            <span class="eyebrow">Role-Guarded Workspace</span>
+            <h1 id="welcome-name">Welcome</h1>
+            <p class="subtitle" id="welcome-meta">Signed in</p>
+          </div>
+          <span class="badge badge-ok" id="user-role-badge">
+            <span class="dot"></span>
+            <span id="user-role-text">ROLE</span>
+          </span>
+        </header>
+
+        <nav
+          id="role-tabs"
+          class="tabs"
+          aria-label="Workspace sections"
+        ></nav>
+
+        <!-- ADMIN: Staff Management -->
+        <section
+          id="panel-staff-mgmt"
+          class="panel hidden"
+          aria-labelledby="staff-mgmt-heading"
+        >
+          <div class="panel-header">
+            <div>
+              <h2 id="staff-mgmt-heading">Staff Management</h2>
+              <p class="meta-text">
+                Create STAFF or ADMIN accounts and audit existing operators.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="refresh-users-btn"
+              class="btn-secondary"
+            >
+              Refresh List
+            </button>
+          </div>
+
+          <div
+            id="staff-alert"
+            class="alert hidden"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <form id="create-staff-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="staff-username">Username</label>
+              <input
+                id="staff-username"
+                name="username"
+                type="text"
+                minlength="3"
+                maxlength="64"
+                placeholder="e.g. staff2"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="staff-fullname">Full Name</label>
+              <input
+                id="staff-fullname"
+                name="full_name"
+                type="text"
+                minlength="2"
+                maxlength="150"
+                placeholder="e.g. Priya Sharma"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="staff-password">Initial Password</label>
+              <input
+                id="staff-password"
+                name="password"
+                type="password"
+                minlength="8"
+                maxlength="128"
+                placeholder="Minimum 8 characters"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="staff-role">Role</label>
+              <select id="staff-role" name="role">
+                <option value="STAFF" selected>STAFF</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="create-staff-btn" class="btn-primary">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Create Staff Account</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody id="staff-table-body">
+                <tr>
+                  <td colspan="5" class="meta-text">Loading accounts…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Dynamic placeholder panel for future stages -->
+        <section id="panel-placeholder" class="panel hidden">
+          <span class="eyebrow" id="placeholder-stage">Upcoming Stage</span>
+          <h2 id="placeholder-title">Module Placeholder</h2>
+          <p class="subtitle" id="placeholder-desc">
+            This module is scheduled for a future implementation stage.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script src="./js/api.js" defer></script>
+    <script src="./js/auth.js" defer></script>
+  </body>
+</html>

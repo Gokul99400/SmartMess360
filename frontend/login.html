@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Mess 360 — Sign In</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="login">
+    <main class="shell shell-narrow">
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="./index.html">Smart Mess 360</a>
+        <div class="nav-links">
+          <a class="nav-link" href="./index.html">System Health</a>
+          <a class="nav-link is-active" href="./login.html">Sign In</a>
+        </div>
+      </nav>
+
+      <section class="panel" aria-labelledby="login-heading">
+        <div>
+          <span class="eyebrow">Authenticated Portal</span>
+          <h1 id="login-heading" class="section-title">Sign in to Smart Mess 360</h1>
+          <p class="subtitle">
+            Enter your administrator, staff, or student credentials.
+          </p>
+        </div>
+
+        <div
+          id="login-alert"
+          class="alert alert-error hidden"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+        <form id="login-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="e.g. admin or staff1"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button type="submit" id="login-submit" class="btn-primary btn-full">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Sign In</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./js/api.js" defer></script>
+    <script src="./js/auth.js" defer></script>
+  </body>
+</html>
