@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartmess360-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smartmess}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartmess_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-smartmess360}
+    ports:
+      - "5440:5432"
+    volumes:
+      - smartmess360_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartmess} -d ${POSTGRES_DB:-smartmess360}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  smartmess360_pgdata:
+    name: smartmess360_pgdata

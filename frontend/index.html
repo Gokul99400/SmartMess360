@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Mess 360 — System Health</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="hero-top">
+          <span class="eyebrow">Stage 1 · Infrastructure Foundation</span>
+          <span class="version-pill" id="api-version">v1.0.0</span>
+        </div>
+        <h1>Smart Mess 360</h1>
+        <p class="subtitle">
+          Live connectivity monitor for the Vanilla Web client, FastAPI backend,
+          and PostgreSQL 16 database.
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="services-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="services-heading">Service Health</h2>
+            <p class="meta-text" id="last-checked">Checking services…</p>
+          </div>
+          <button
+            type="button"
+            id="recheck-btn"
+            class="btn-primary"
+            aria-label="Re-check Connection"
+          >
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Re-check Connection</span>
+          </button>
+        </div>
+
+        <div class="cards" aria-live="polite">
+          <article class="card" data-service="frontend">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker">Client UI</p>
+                <h3>Frontend</h3>
+              </div>
+              <span class="badge badge-ok" id="frontend-badge">
+                <span class="dot"></span>
+                <span>Online</span>
+              </span>
+            </div>
+            <p class="card-detail" id="frontend-detail">
+              Served via static HTML5, CSS3 &amp; ES6+ Fetch API.
+            </p>
+          </article>
+
+          <article class="card" data-service="backend">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker">API Server</p>
+                <h3>FastAPI Backend</h3>
+              </div>
+              <span class="badge badge-checking" id="backend-badge">
+                <span class="dot"></span>
+                <span>Checking</span>
+              </span>
+            </div>
+            <p class="card-detail" id="backend-detail">
+              Pinging http://localhost:8000/api/v1/health…
+            </p>
+          </article>
+
+          <article class="card" data-service="database">
+            <div class="card-head">
+              <div>
+                <p class="card-kicker">Persistence</p>
+                <h3>PostgreSQL Database</h3>
+              </div>
+              <span class="badge badge-checking" id="database-badge">
+                <span class="dot"></span>
+                <span>Checking</span>
+              </span>
+            </div>
+            <p class="card-detail" id="database-detail">
+              Awaiting SELECT 1 verification from backend…
+            </p>
+          </article>
+        </div>
+
+        <div class="diagnostics" aria-live="polite">
+          <div class="diagnostics-row">
+            <span class="diag-label">Endpoint</span>
+            <code class="diag-value">GET http://localhost:8000/api/v1/health</code>
+          </div>
+          <div class="diagnostics-row">
+            <span class="diag-label">Round-trip</span>
+            <span class="diag-value" id="latency-value">—</span>
+          </div>
+          <div class="diagnostics-row">
+            <span class="diag-label">Response</span>
+            <code class="diag-value" id="payload-value">Waiting…</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
